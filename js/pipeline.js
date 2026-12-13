@@ -275,17 +275,17 @@
           sobel[idx] = m;
 
           const p = idx << 2;
-          // Sobel: koyu zemin üzerinde parlak camgöbeği/beyaz kenarlar
-          sobelPixels[p] = m > 180 ? m : (m * 0.28) | 0;
-          sobelPixels[p + 1] = (m * 0.88) | 0;
-          sobelPixels[p + 2] = m;
+          // Sobel: koyu zemin üzerinde yüksek kontrastlı sıcak fildişi kenarlar
+          sobelPixels[p] = m;
+          sobelPixels[p + 1] = (m * 0.96) | 0;
+          sobelPixels[p + 2] = (m * 0.9) | 0;
           sobelPixels[p + 3] = 255;
 
-          // İkili Eşikleme
+          // İkili Eşikleme: saf yüksek kontrast (fildişi / karbon)
           const active = m > tau;
-          threshPixels[p] = active ? 52 : 6;
-          threshPixels[p + 1] = active ? 211 : 10;
-          threshPixels[p + 2] = active ? 153 : 20;
+          threshPixels[p] = active ? 243 : 18;
+          threshPixels[p + 1] = active ? 239 : 18;
+          threshPixels[p + 2] = active ? 230 : 16;
           threshPixels[p + 3] = 255;
         }
       }

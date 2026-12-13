@@ -122,10 +122,10 @@
       const cell = matrixCells[i];
       cell.textContent = String(v);
       cell.style.backgroundColor = `rgb(${v}, ${v}, ${v})`;
-      cell.style.color = v > 132 ? '#080d1a' : '#f8fafc';
+      cell.style.color = v > 132 ? '#161513' : '#faf8f2';
     }
     if (centerRgb) {
-      els.centerRgbReadout.textContent = `Merkez RGB: (${centerRgb[0]}, ${centerRgb[1]}, ${centerRgb[2]})`;
+      els.centerRgbReadout.textContent = `RGB: (${centerRgb[0]}, ${centerRgb[1]}, ${centerRgb[2]})`;
     }
   }
 
@@ -193,7 +193,7 @@
 
       els.startOverlay.hidden = true;
       els.toggleCameraBtn.hidden = false;
-      els.toggleCameraBtn.textContent = '⏹ Durdur';
+      els.toggleCameraBtn.textContent = 'Durdur';
       els.flipCameraBtn.hidden = false;
       els.primaryBanner.hidden = false;
 
@@ -269,7 +269,7 @@
       els.staticImg.hidden = false;
       els.startOverlay.hidden = true;
       els.toggleCameraBtn.hidden = false;
-      els.toggleCameraBtn.textContent = '📷 Kameraya Geç';
+      els.toggleCameraBtn.textContent = 'Kameraya Geç';
       els.flipCameraBtn.hidden = true;
       els.primaryBanner.hidden = false;
 
@@ -397,8 +397,8 @@
       const corner = 22;
 
       overlayCtx.strokeStyle =
-        state.mode === 'focus' ? 'rgba(56, 189, 248, 0.9)' : 'rgba(56, 189, 248, 0.45)';
-      overlayCtx.lineWidth = state.mode === 'focus' ? 2.5 : 1.75;
+        state.mode === 'focus' ? 'rgba(212, 56, 28, 0.95)' : 'rgba(250, 248, 242, 0.55)';
+      overlayCtx.lineWidth = state.mode === 'focus' ? 2.2 : 1.5;
 
       // 4 Köşe Nişangahı
       const drawCorner = (x, y, dx, dy) => {
@@ -417,13 +417,13 @@
       // Merkez 5x5 matris noktası
       const cx = rect.offsetX + rect.drawW / 2;
       const cy = rect.offsetY + rect.drawH / 2;
-      overlayCtx.strokeStyle = 'rgba(52, 211, 153, 0.85)';
+      overlayCtx.strokeStyle = 'rgba(212, 56, 28, 0.95)';
       overlayCtx.lineWidth = 1.5;
       overlayCtx.strokeRect(cx - 6, cy - 6, 12, 12);
 
       // Odak etiketi
-      overlayCtx.font = '600 11px "JetBrains Mono", monospace';
-      overlayCtx.fillStyle = 'rgba(224, 242, 254, 0.88)';
+      overlayCtx.font = '600 11px "IBM Plex Mono", monospace';
+      overlayCtx.fillStyle = 'rgba(250, 248, 242, 0.88)';
       overlayCtx.fillText(
         state.mode === 'focus' ? 'ODAK BÖLGESİ (Kalem / Küçük Nesne)' : 'ODAK',
         rx + 6,
@@ -441,42 +441,36 @@
         const h = bh * rect.scale;
 
         const isPrimary = idx === 0;
-        const strokeColor = isPrimary ? '#34d399' : '#38bdf8';
+        const strokeColor = isPrimary ? '#e24628' : '#f3efe6';
 
         // Yarı saydam dolgu + net çerçeve
         overlayCtx.fillStyle = isPrimary
-          ? 'rgba(52, 211, 153, 0.10)'
-          : 'rgba(56, 189, 248, 0.08)';
+          ? 'rgba(212, 56, 28, 0.11)'
+          : 'rgba(243, 239, 230, 0.08)';
         overlayCtx.fillRect(x, y, w, h);
 
         overlayCtx.strokeStyle = strokeColor;
-        overlayCtx.lineWidth = 2.4;
+        overlayCtx.lineWidth = 2;
         overlayCtx.strokeRect(x, y, w, h);
 
         // Etiket Bandı
         const pct = Math.round(box.score * 100);
-        const text = `${box.emoji} ${box.label} · %${pct}`;
-        overlayCtx.font = '700 13px "Inter", sans-serif';
+        const text = `${box.label} · %${pct}`;
+        overlayCtx.font = '600 12px "IBM Plex Mono", monospace';
         const textW = overlayCtx.measureText(text).width;
         const padX = 8;
-        const pillH = 24;
+        const pillH = 22;
         const pillY = Math.max(6, y - pillH - 4);
 
-        overlayCtx.fillStyle = 'rgba(8, 13, 26, 0.88)';
-        overlayCtx.beginPath();
-        if (overlayCtx.roundRect) {
-          overlayCtx.roundRect(x, pillY, textW + padX * 2, pillH, 6);
-        } else {
-          overlayCtx.rect(x, pillY, textW + padX * 2, pillH);
-        }
-        overlayCtx.fill();
+        overlayCtx.fillStyle = isPrimary ? 'rgba(212, 56, 28, 0.95)' : 'rgba(18, 18, 16, 0.9)';
+        overlayCtx.fillRect(x, pillY, textW + padX * 2, pillH);
 
         overlayCtx.strokeStyle = strokeColor;
-        overlayCtx.lineWidth = 1.2;
-        overlayCtx.stroke();
+        overlayCtx.lineWidth = 1;
+        overlayCtx.strokeRect(x, pillY, textW + padX * 2, pillH);
 
-        overlayCtx.fillStyle = '#ffffff';
-        overlayCtx.fillText(text, x + padX, pillY + 16);
+        overlayCtx.fillStyle = '#faf8f2';
+        overlayCtx.fillText(text, x + padX, pillY + 15);
       });
     }
 
@@ -489,12 +483,12 @@
 
     // 1. Büyük Banner
     if (result.primary) {
-      els.primaryEmoji.textContent = result.primary.emoji;
+      els.primaryEmoji.textContent = '';
       els.primaryLabel.textContent = result.primary.label;
       els.primarySub.textContent = result.primary.subtitle || 'Tespit edildi';
       els.primaryConf.textContent = `%${Math.round(result.primary.score * 100)}`;
     } else {
-      els.primaryEmoji.textContent = '🔍';
+      els.primaryEmoji.textContent = '';
       els.primaryLabel.textContent = 'Nesne aranıyor...';
       els.primarySub.textContent = 'Nesneyi kameraya yaklaştırın veya ışığı artırın';
       els.primaryConf.textContent = '%0';
@@ -521,7 +515,6 @@
       row.innerHTML = `
         <div class="pred-top">
           <span class="pred-name">
-            <span>${item.emoji}</span>
             <span>${escapeHtml(item.label)}</span>
             <span class="pred-source ${srcClass}">${srcLabel}</span>
           </span>
@@ -583,11 +576,11 @@
 
   function updateProjectButtonText() {
     if (state.selectedStage === 'raw') {
-      els.projectStageBtn.textContent = '📺 Ana Ekranda Normal Görüntüyü Göster';
+      els.projectStageBtn.textContent = 'Ana Ekranda Normal Görüntüyü Göster';
     } else if (state.projectedStage === state.selectedStage) {
-      els.projectStageBtn.textContent = '✓ Ana Ekrana Yansıtılıyor (Kapatmak için tıkla)';
+      els.projectStageBtn.textContent = 'Ana Ekrana Yansıtılıyor — Kapat';
     } else {
-      els.projectStageBtn.textContent = '📺 Bu Aşamayı Ana Ekrana Yansıt';
+      els.projectStageBtn.textContent = 'Bu Aşamayı Ana Ekrana Yansıt';
     }
   }
 
@@ -599,7 +592,7 @@
     list.forEach((item) => {
       const chip = document.createElement('span');
       chip.className = 'custom-chip';
-      chip.innerHTML = `✨ ${escapeHtml(item.name)} (${item.count} örnek) <button type="button" title="Sil">✕</button>`;
+      chip.innerHTML = `${escapeHtml(item.name)} (${item.count}) <button type="button" title="Sil">✕</button>`;
       chip.querySelector('button').addEventListener('click', () => {
         detector.removeCustomClass(item.name);
         renderCustomClasses();
@@ -653,7 +646,7 @@
         text: currentUrl,
         width: 210,
         height: 210,
-        colorDark: '#080d1a',
+        colorDark: '#161513',
         colorLight: '#ffffff',
         correctLevel: global.QRCode.CorrectLevel.M
       });

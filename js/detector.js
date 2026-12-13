@@ -32,12 +32,12 @@
       this.isLoading = true;
 
       try {
-        if (onProgress) onProgress('TensorFlow.js hazırlanıyor...');
+        if (onProgress) onProgress('Modeller hazırlanıyor...');
         if (global.tf && typeof global.tf.ready === 'function') {
           await global.tf.ready();
         }
 
-        if (onProgress) onProgress('Yapay zeka modelleri indiriliyor (~14 MB)...');
+        if (onProgress) onProgress('Modeller indiriliyor...');
 
         const [coco, mobilenet] = await Promise.all([
           global.cocoSsd.load({ base: 'lite_mobilenet_v2' }),
@@ -49,7 +49,7 @@
         this.isReady = true;
         this.isLoading = false;
 
-        if (onProgress) onProgress('Modeller hazır (COCO-SSD + MobileNet v2)', true);
+        if (onProgress) onProgress('Hazır', true);
       } catch (err) {
         this.isLoading = false;
         throw err;
